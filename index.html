@@ -431,166 +431,6 @@
   </div>
 
 
-  <div id="tab-log" class="tab-content">
-    <div style="background:linear-gradient(135deg,#16A34A,#EA580C);padding:max(env(safe-area-inset-top),44px) 20px 20px;">
-      <div style="font-size:22px;font-weight:900;color:#fff;">Log Food 🍗</div>
-      <div style="font-size:13px;color:rgba(255,255,255,0.8);">Add what you ate today</div>
-    </div>
-    <div style="padding:16px;padding-bottom:80px;">
-
-      <div class="log-method">
-        <div class="method-header">
-          <div class="method-icon" style="background:var(--purple-light);color:var(--purple)"><i class="ti ti-camera"></i></div>
-          <div><div class="method-title">AI Photo Analysis <span class="badge-pill badge-ai">AI</span></div><div class="method-sub">Photo your meal — AI asks questions then estimates</div></div>
-        </div>
-        <div style="display:flex;gap:8px;margin-bottom:8px;">
-          <label style="flex:1;padding:12px;background:#DCFCE7;color:#16A34A;border-radius:12px;text-align:center;font-weight:700;font-size:14px;cursor:pointer;">
-            <i class="ti ti-camera" style="font-size:16px;vertical-align:-2px;margin-right:4px;"></i>Take photo
-            <input type="file" id="photo-input" accept="image/*" capture="environment" style="display:none;" onchange="startPhotoChat(this)">
-          </label>
-          <label style="flex:1;padding:12px;background:#DBEAFE;color:#2563EB;border-radius:12px;text-align:center;font-weight:700;font-size:14px;cursor:pointer;">
-            <i class="ti ti-photo" style="font-size:16px;vertical-align:-2px;margin-right:4px;"></i>Choose photo
-            <input type="file" id="photo-input-gallery" accept="image/*" style="display:none;" onchange="startPhotoChat(this)">
-          </label>
-        </div>
-        <div id="photo-preview-wrap" style="display:none;margin-bottom:8px;border-radius:12px;overflow:hidden;">
-          <img id="photo-preview" style="width:100%;max-height:180px;object-fit:cover;display:block;">
-        </div>
-        <div class="chat-wrap" id="photo-chat-wrap"></div>
-        <div class="chat-input-row" id="photo-chat-input-row" style="display:none;">
-          <input type="text" id="photo-chat-input" placeholder="Answer here..." onkeydown="if(event.key==='Enter')sendPhotoChat()">
-          <button class="chat-send-btn" onclick="sendPhotoChat()"><i class="ti ti-send" style="font-size:18px"></i></button>
-        </div>
-        <div id="photo-food-breakdown" style="display:none;margin-top:12px;"></div>
-        <button class="chat-add-btn" id="photo-add-btn" onclick="addPhotoFoods()" style="display:none;">Add to my log ✓</button>
-        <button class="btn-outline" id="photo-reset-btn" onclick="resetPhotoChat()" style="display:none;margin-top:8px;">Analyze another photo</button>
-      </div>
-
-      <div class="log-method">
-        <div class="method-header">
-          <div class="method-icon" style="background:var(--green-light);color:var(--green)"><i class="ti ti-barcode"></i></div>
-          <div><div class="method-title">Barcode Lookup <span class="badge-pill badge-free">FREE</span></div><div class="method-sub">Photo the barcode or type it in</div></div>
-        </div>
-        <div style="display:flex;gap:8px;margin-bottom:10px;">
-          <label style="flex:1;padding:12px;background:#D1FAE5;color:#059669;border-radius:12px;text-align:center;font-weight:700;font-size:14px;cursor:pointer;">
-            <i class="ti ti-camera" style="font-size:16px;vertical-align:-2px;margin-right:4px;"></i>Take photo
-            <input type="file" id="barcode-photo-input" accept="image/*" capture="environment" style="display:none;" onchange="scanBarcodePhoto(this)">
-          </label>
-          <label style="flex:1;padding:12px;background:#ECFDF5;color:#059669;border-radius:12px;text-align:center;font-weight:700;font-size:14px;cursor:pointer;border:2px solid #D1FAE5;">
-            <i class="ti ti-photo" style="font-size:16px;vertical-align:-2px;margin-right:4px;"></i>Choose photo
-            <input type="file" id="barcode-gallery-input" accept="image/*" style="display:none;" onchange="scanBarcodePhoto(this)">
-          </label>
-        </div>
-        <div id="barcode-preview-wrap" style="display:none;margin-bottom:10px;border-radius:12px;overflow:hidden;">
-          <img id="barcode-preview" style="width:100%;max-height:160px;object-fit:cover;display:block;">
-        </div>
-        <div id="bc-status" style="display:none;font-size:13px;font-weight:600;color:var(--green);text-align:center;padding:8px;background:var(--green-light);border-radius:10px;margin-bottom:8px;"></div>
-        <div style="display:flex;align-items:center;gap:10px;margin:10px 0;">
-          <div style="flex:1;height:1px;background:#E5E7EB;"></div>
-          <div style="font-size:12px;color:var(--muted);font-weight:600;">OR TYPE BARCODE NUMBER</div>
-          <div style="flex:1;height:1px;background:#E5E7EB;"></div>
-        </div>
-        <div style="display:flex;gap:8px;">
-          <input class="inp" id="barcode-manual-input" placeholder="e.g. 012345678901" style="flex:1;margin-bottom:0;" type="number">
-          <button onclick="lookupBarcode(document.getElementById('barcode-manual-input').value)" style="padding:12px 16px;background:var(--green);color:#fff;border:none;border-radius:var(--radius-sm);font-weight:700;cursor:pointer;white-space:nowrap;">Look up</button>
-        </div>
-        <div id="bc-result" class="result-box result-box-green" style="margin-top:10px;"></div>
-        <div id="bc-add-btns" style="display:none;margin-top:10px;">
-          <button class="btn-main" onclick="addBarcodeFood()">Add to my log ✓</button>
-          <button class="btn-outline" onclick="resetBarcodeScanner()">Scan another</button>
-        </div>
-      </div>
-
-      <div class="log-method">
-        <div class="method-header">
-          <div class="method-icon" style="background:#FEF3C7;color:#D97706"><i class="ti ti-building-store"></i></div>
-          <div><div class="method-title">Restaurant &amp; Food Search <span class="badge-pill badge-free">FREE</span></div><div class="method-sub">Search millions of foods &amp; restaurant items</div></div>
-        </div>
-        <div style="display:flex;gap:8px;margin-top:10px;">
-          <input class="inp" id="food-search-input" placeholder="e.g. McDonald&#39;s Big Mac..." style="flex:1;margin-bottom:0;" onkeydown="if(event.key===&#39;Enter&#39;)searchFood()">
-          <button onclick="searchFood()" style="padding:12px 16px;background:#D97706;color:#fff;border:none;border-radius:var(--radius-sm);font-weight:700;cursor:pointer;white-space:nowrap;"><i class="ti ti-search"></i></button>
-        </div>
-        <div id="food-search-status" style="display:none;font-size:13px;color:var(--muted);text-align:center;padding:8px;margin-top:8px;"></div>
-        <div id="food-search-results" style="display:none;max-height:320px;overflow-y:auto;margin-top:10px;border:1px solid #E5E7EB;border-radius:12px;"></div>
-      </div>
-
-      <!-- My Food History -->
-      <div class="log-method">
-        <div class="method-header">
-          <div class="method-icon" style="background:#F0FDF4;color:#16A34A;"><i class="ti ti-history"></i></div>
-          <div>
-            <div class="method-title">My Food History</div>
-            <div class="method-sub">Search foods you have logged before</div>
-          </div>
-        </div>
-        <div id="history-content" style="margin-top:12px;">
-          <div style="display:flex;gap:8px;margin-bottom:8px;">
-            <input class="inp" id="history-search-input" placeholder="Search your past foods..." style="flex:1;margin-bottom:0;" oninput="searchFoodHistory()">
-            <button onclick="searchFoodHistory()" style="padding:12px 16px;background:#16A34A;color:#fff;border:none;border-radius:var(--radius-sm);font-weight:700;cursor:pointer;">Search</button>
-          </div>
-          <div id="history-results" style="max-height:320px;overflow-y:auto;"></div>
-        </div>
-      </div>
-
-      <div class="log-method">
-        <div class="method-header">
-          <div class="method-icon" style="background:#FEF3C7;color:#D97706"><i class="ti ti-message-circle"></i></div>
-          <div><div class="method-title">Describe your meal <span class="badge-pill badge-ai">AI</span></div><div class="method-sub">Tell AI what you ate — it&#39;ll ask a couple questions</div></div>
-        </div>
-        <div class="chat-wrap" id="chat-wrap"></div>
-        <div class="chat-input-row" id="chat-input-row">
-          <input type="text" id="chat-input" placeholder="e.g. I ate a turkey sandwich..." onkeydown="if(event.key===&#39;Enter&#39;)sendChat()">
-          <button class="chat-send-btn" onclick="sendChat()" aria-label="Send"><i class="ti ti-send" style="font-size:18px"></i></button>
-        </div>
-        <div id="chat-food-breakdown" style="display:none;margin-bottom:10px;"></div>
-      <button class="chat-add-btn" id="chat-add-btn" onclick="addChatFood()">Add to my log ✓</button>
-      </div>
-
-      <!-- Water logging -->
-      <div class="log-method">
-        <div class="method-header">
-          <div class="method-icon" style="background:#DBEAFE;color:#2563EB"><i class="ti ti-droplet"></i></div>
-          <div><div class="method-title">Log Water</div><div class="method-sub">Track your daily water intake</div></div>
-        </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 8px;">
-          <button class="water-chip" onclick="quickWater(8)">8 oz</button>
-          <button class="water-chip" onclick="quickWater(12)">12 oz</button>
-          <button class="water-chip" onclick="quickWater(16)">16 oz</button>
-          <button class="water-chip" onclick="quickWater(20)">20 oz</button>
-          <button class="water-chip" onclick="quickWater(32)">32 oz</button>
-        </div>
-        <div style="display:flex;gap:8px;">
-          <input class="inp" id="log-tab-water" type="number" placeholder="Custom amount (oz)" style="flex:1;margin-bottom:0;">
-          <button onclick="logWaterFromTab()" style="padding:12px 16px;background:#2563EB;color:#fff;border:none;border-radius:var(--radius-sm);font-weight:700;cursor:pointer;">Add</button>
-        </div>
-        <div id="log-tab-water-confirm" style="display:none;color:#16A34A;font-size:13px;font-weight:700;margin-top:8px;text-align:center;"></div>
-      </div>
-
-      <div class="log-method">
-        <div class="method-header">
-          <div class="method-icon" style="background:var(--orange-light);color:var(--orange)"><i class="ti ti-pencil"></i></div>
-          <div><div class="method-title">Manual Entry</div><div class="method-sub">Type it in yourself</div></div>
-        </div>
-        <div class="field-wrap" style="margin-top:10px;"><input class="inp" id="manual-food" placeholder="Food name (e.g. Chicken breast)"></div>
-        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:10px;">
-          <div>
-            <div style="font-size:11px;color:var(--muted);font-weight:600;margin-bottom:4px;">PROTEIN (g)</div>
-            <input class="inp" id="manual-protein" type="number" placeholder="0" style="margin-bottom:0;">
-          </div>
-          <div>
-            <div style="font-size:11px;color:var(--muted);font-weight:600;margin-bottom:4px;">FAT (g)</div>
-            <input class="inp" id="manual-fat" type="number" placeholder="0" style="margin-bottom:0;">
-          </div>
-          <div>
-            <div style="font-size:11px;color:var(--muted);font-weight:600;margin-bottom:4px;">CARBS (g)</div>
-            <input class="inp" id="manual-carbs" type="number" placeholder="0" style="margin-bottom:0;">
-          </div>
-        </div>
-        <button class="btn-main" onclick="addManualFood()">Add to log</button>
-      </div>
-
-    </div>
-  </div>
 
   <!-- CALCULATOR TAB -->
   <div id="tab-calculator" class="tab-content">
@@ -732,7 +572,6 @@
 
   <nav class="bottom-nav">
     <button class="nav-item active" onclick="showTab('tab-home',this)" id="nav-home"><i class="ti ti-home"></i>Home</button>
-    <button class="nav-item" onclick="showTab('tab-log',this)"><i class="ti ti-plus-circle"></i>Log</button>
     <button class="nav-item" onclick="showTab('tab-calculator',this);renderCalculator()"><i class="ti ti-calculator"></i>Calc</button>
     <button class="nav-item" onclick="showTab('tab-profile',this)"><i class="ti ti-user-circle"></i>Profile</button>
   </nav>
@@ -766,10 +605,9 @@ const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
 let currentUser = null;
 let currentProfile = null;
-let pendingAiFood = null;
 let pendingBarcodeFood = null;
 let scannerRunning = false;
-let viewingDate = null; // null = today
+let homeViewingDate = null; // null = today
 
 function saveSession(profile) {
   try { localStorage.setItem('ff_session', JSON.stringify(profile)); } catch(e) {}
@@ -953,23 +791,6 @@ tryAutoLogin();
 
 // ─── HOME ──────────────────────────────────────────────────────────────────
 
-function formatDateLabel(dateStr) {
-  const d = new Date(dateStr + 'T12:00:00');
-  return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
-}
-
-function changeViewDay(delta) {
-  const today = getTodayKey();
-  const base = viewingDate || today;
-  const d = new Date(base + 'T12:00:00');
-  d.setDate(d.getDate() + delta);
-  const newDate = d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
-  // Don't go past today
-  if (newDate > today) return;
-  viewingDate = newDate === today ? null : newDate;
-  renderHome();
-}
-
 
 async function checkWeightBanner() {
   const banner = document.getElementById('weight-checkin-banner');
@@ -1033,17 +854,6 @@ async function renderHome() {
 
 
 // ─── WATER ────────────────────────────────────────────────────────────────
-async function logWaterFromTab() {
-  const oz = parseFloat(document.getElementById('log-tab-water').value);
-  if (!oz || oz <= 0) return;
-  await upsertLog({ water_add: oz });
-  document.getElementById('log-tab-water').value = '';
-  const confirm = document.getElementById('log-tab-water-confirm');
-  confirm.textContent = '✅ ' + oz + ' oz added!';
-  confirm.style.display = 'block';
-  setTimeout(() => { confirm.style.display = 'none'; }, 2000);
-}
-
 function openWaterModal() { document.getElementById('water-modal').classList.add('open'); }
 function closeWaterModal() { document.getElementById('water-modal').classList.remove('open'); }
 async function quickWater(oz) { document.getElementById('water-amount').value = oz; await logWater(); }
@@ -1055,26 +865,10 @@ async function logWater() {
   closeWaterModal(); renderHome();
 }
 
-async function editWaterForDay() {
-  const logDate = viewingDate || getTodayKey();
-  const { data: log } = await sb.from('daily_logs').select('*').eq('user_id', currentUser).eq('log_date', logDate).maybeSingle();
-  const current = log ? log.water : 0;
-  const newWater = prompt('Edit total water for this day (oz):', current);
-  if (newWater === null) return;
-  const oz = parseFloat(newWater);
-  if (isNaN(oz) || oz < 0) return;
-  if (log) {
-    await sb.from('daily_logs').update({ water: oz }).eq('id', log.id);
-  } else {
-    await sb.from('daily_logs').insert({ user_id: currentUser, log_date: logDate, protein: 0, water: oz, foods: [] });
-  }
-  renderHome();
-}
-
 // ─── LOG HELPERS ──────────────────────────────────────────────────────────
 async function upsertLog({ protein_add = 0, water_add = 0, fat_add = 0, carbs_add = 0, food = null }) {
   const today = getTodayKey();
-  const logDate = viewingDate || today;
+  const logDate = homeViewingDate || today;
   const { data: existing } = await sb.from('daily_logs').select('*').eq('user_id', currentUser).eq('log_date', logDate).maybeSingle();
   if (existing) {
     const foods = existing.foods || [];
@@ -1092,38 +886,10 @@ async function upsertLog({ protein_add = 0, water_add = 0, fat_add = 0, carbs_ad
   }
 }
 
-async function addFoodToLog(name, protein, fat = 0, carbs = 0) {
-  await upsertLog({ protein_add: protein, fat_add: fat, carbs_add: carbs, food: { name, protein, fat, carbs } });
+async function addFoodToLog(name, protein, fat = 0, carbs = 0, meal = 'snack') {
+  await upsertLog({ protein_add: protein, fat_add: fat, carbs_add: carbs, food: { name, protein, fat, carbs, meal } });
   renderHome();
 }
-
-// ─── AI PHOTO ─────────────────────────────────────────────────────────────
-async function analyzePhoto() {
-  const fileInput = document.getElementById('photo-input');
-  const galleryInput = document.getElementById('photo-input-gallery');
-  const resultDiv = document.getElementById('ai-result');
-  const addBtns = document.getElementById('ai-add-btns');
-  const file = (fileInput.files && fileInput.files[0]) || (galleryInput.files && galleryInput.files[0]);
-  if (!file) { resultDiv.textContent = 'Please select a photo first.'; resultDiv.style.display = 'block'; return; }
-  resultDiv.textContent = '🔍 Analyzing your meal... hang tight!'; resultDiv.style.display = 'block'; addBtns.style.display = 'none';
-  const b64 = await toBase64(file);
-  try {
-    const resp = await fetch('/api/analyze', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ imageData: b64, mediaType: file.type || 'image/jpeg', mode: 'food' }) });
-    const data = await resp.json();
-    if (data.error) throw new Error(data.error);
-    const text = data.text;
-    const pm = text.match(/PROTEIN_GRAMS:\s*(\d+)/);
-    const fm = text.match(/FOODS:\s*(.+)/);
-    const nm = text.match(/NOTE:\s*(.+)/);
-    const protein = pm ? parseInt(pm[1]) : 0;
-    const foodName = fm ? fm[1].trim() : 'Food from photo';
-    pendingAiFood = { name: foodName, protein };
-    resultDiv.innerHTML = `<strong>🍽 ${foodName}</strong><br><strong>Estimated protein: ${protein}g</strong><br><em style="font-size:12px;opacity:0.8">${nm ? nm[1] : ''}</em>`;
-    addBtns.style.display = 'block';
-  } catch (e) { resultDiv.textContent = 'Error: ' + e.message + '. Please try again.'; }
-}
-
-function addAiFood() { if (!pendingAiFood) return; addFoodToLog(pendingAiFood.name, pendingAiFood.protein); document.getElementById('ai-result').textContent = '✅ Added to your log!'; document.getElementById('ai-add-btns').style.display = 'none'; pendingAiFood = null; }
 
 // ─── BARCODE ──────────────────────────────────────────────────────────────
 async function scanBarcodePhoto(input) {
@@ -1131,15 +897,15 @@ async function scanBarcodePhoto(input) {
   const file = input.files[0];
   const reader = new FileReader();
   reader.onload = e => {
-    document.getElementById('barcode-preview').src = e.target.result;
-    document.getElementById('barcode-preview-wrap').style.display = 'block';
+    document.getElementById('meal-bc-preview').src = e.target.result;
+    document.getElementById('meal-bc-preview-wrap').style.display = 'block';
   };
   reader.readAsDataURL(file);
-  const status = document.getElementById('bc-status');
+  const status = document.getElementById('meal-bc-status');
   status.style.display = 'block';
   status.textContent = 'Reading barcode from photo...';
-  document.getElementById('bc-result').style.display = 'none';
-  document.getElementById('bc-add-btns').style.display = 'none';
+  document.getElementById('meal-bc-result').style.display = 'none';
+  document.getElementById('meal-bc-add-btns').style.display = 'none';
   const b64 = await toBase64(file);
   try {
     const resp = await fetch('/api/barcode', {
@@ -1157,13 +923,9 @@ async function scanBarcodePhoto(input) {
 
 function resetBarcodeScanner() {
   currentServings = 1;
-  document.getElementById('bc-result').style.display = 'none';
-  document.getElementById('bc-add-btns').style.display = 'none';
-  document.getElementById('bc-status').style.display = 'none';
-  document.getElementById('barcode-preview-wrap').style.display = 'none';
-  document.getElementById('barcode-photo-input').value = '';
-  document.getElementById('barcode-gallery-input').value = '';
-  document.getElementById('barcode-manual-input').value = '';
+  const ids = ['meal-bc-result','meal-bc-add-btns','meal-bc-status','meal-bc-preview-wrap'];
+  ids.forEach(id => { const el = document.getElementById(id); if (el) el.style.display = 'none'; });
+  ['meal-barcode-photo-input','meal-barcode-gallery-input','meal-barcode-manual-input'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
   pendingBarcodeFood = null;
 }
 
@@ -1171,11 +933,11 @@ function stopScanner() {} // kept for compatibility
 
 async function lookupBarcode(code) {
   if (!code || String(code).length < 4) return;
-  const status = document.getElementById('bc-status');
+  const status = document.getElementById('meal-bc-status');
   status.style.display = 'block';
   status.textContent = 'Looking up product...';
-  document.getElementById('bc-result').style.display = 'none';
-  document.getElementById('bc-add-btns').style.display = 'none';
+  document.getElementById('meal-bc-result').style.display = 'none';
+  document.getElementById('meal-bc-add-btns').style.display = 'none';
   try {
     const resp = await fetch('/api/barcode', {
       method: 'POST',
@@ -1194,7 +956,7 @@ function showBarcodeResult(data, status) {
   if (!data.found) { status.textContent = data.error || 'Product not found. Try manual food entry.'; return; }
   pendingBarcodeFood = { name: data.name, protein: data.protein, fat: data.fat||0, carbs: data.carbs||0, proteinPerServing: data.protein, fatPerServing: data.fat||0, carbsPerServing: data.carbs||0 };
   if (status) status.style.display = 'none';
-  const resultDiv = document.getElementById('bc-result');
+  const resultDiv = document.getElementById('meal-bc-result');
   resultDiv.style.display = 'block';
   resultDiv.innerHTML = `
     <div style="margin-bottom:10px;">
@@ -1208,7 +970,7 @@ function showBarcodeResult(data, status) {
       <button onclick="changeServings(0.5)" style="width:36px;height:36px;border-radius:50%;background:rgba(5,150,105,0.15);border:none;font-size:20px;font-weight:700;cursor:pointer;color:#059669;">+</button>
       <span style="font-size:14px;color:#059669;font-weight:700;">= <span id="serving-protein">${data.protein}</span>g protein</span>
     </div>`;
-  document.getElementById('bc-add-btns').style.display = 'block';
+  document.getElementById('meal-bc-add-btns').style.display = 'block';
 }
 
 let currentServings = 1;
@@ -1225,29 +987,114 @@ function changeServings(delta) {
     : pendingBarcodeFood.name.replace(/ \([\d.]+ servings?\)/, '');
 }
 
-function addBarcodeFood() { if (!pendingBarcodeFood) return; addFoodToLog(pendingBarcodeFood.name, pendingBarcodeFood.protein, pendingBarcodeFood.fat||0, pendingBarcodeFood.carbs||0); document.getElementById('bc-result').textContent = '✅ Added to your log!'; document.getElementById('bc-add-btns').style.display = 'none'; pendingBarcodeFood = null; }
-
-function addManualFood() {
-  const name = document.getElementById('manual-food').value.trim();
-  const protein = parseFloat(document.getElementById('manual-protein').value) || 0;
-  const fat = parseFloat(document.getElementById('manual-fat').value) || 0;
-  const carbs = parseFloat(document.getElementById('manual-carbs').value) || 0;
-  if (!name) return;
-  addFoodToLog(name, protein, fat, carbs);
-  document.getElementById('manual-food').value = '';
-  document.getElementById('manual-protein').value = '';
-  document.getElementById('manual-fat').value = '';
-  document.getElementById('manual-carbs').value = '';
+async function addBarcodeFood() {
+  if (!pendingBarcodeFood) return;
+  await addFoodToLog(pendingBarcodeFood.name, pendingBarcodeFood.protein, pendingBarcodeFood.fat||0, pendingBarcodeFood.carbs||0, currentMealChat?.mealType || 'snack');
+  document.getElementById('meal-bc-result').innerHTML = '✅ Added to your log!';
+  document.getElementById('meal-bc-add-btns').style.display = 'none';
+  pendingBarcodeFood = null;
+  renderMealChatLoggedIfOpen();
 }
 
-let journalViewingDate = null;
+async function addManualFood() {
+  const name = document.getElementById('meal-manual-food').value.trim();
+  const protein = parseFloat(document.getElementById('meal-manual-protein').value) || 0;
+  const fat = parseFloat(document.getElementById('meal-manual-fat').value) || 0;
+  const carbs = parseFloat(document.getElementById('meal-manual-carbs').value) || 0;
+  if (!name) return;
+  await addFoodToLog(name, protein, fat, carbs, currentMealChat?.mealType || 'snack');
+  document.getElementById('meal-manual-food').value = '';
+  document.getElementById('meal-manual-protein').value = '';
+  document.getElementById('meal-manual-fat').value = '';
+  document.getElementById('meal-manual-carbs').value = '';
+  renderMealChatLoggedIfOpen();
+}
+
+const MEAL_TYPES = [
+  { key: 'breakfast', label: 'Breakfast', icon: '☕' },
+  { key: 'lunch', label: 'Lunch', icon: '🥪' },
+  { key: 'dinner', label: 'Dinner', icon: '🍽️' },
+  { key: 'snack', label: 'Snack', icon: '🍎' }
+];
+
+function circleGaugeSvg(consumed, goal) {
+  const r = 70, cx = 86, cy = 86, circ = 2 * Math.PI * r;
+  const pct = goal > 0 ? Math.max(0, consumed / goal) : 0;
+  const dash = Math.min(1, pct) * circ;
+  const over = consumed > goal;
+  const ringColor = over ? '#DC2626' : '#16A34A';
+  return (
+    '<svg width="172" height="172" viewBox="0 0 172 172" style="display:block;margin:0 auto;">' +
+      '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="none" stroke="#DCFCE7" stroke-width="14"/>' +
+      '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="none" stroke="' + ringColor + '" stroke-width="14" ' +
+        'stroke-linecap="round" stroke-dasharray="' + dash + ' ' + circ + '" transform="rotate(-90 ' + cx + ' ' + cy + ')" ' +
+        'style="transition:stroke-dasharray 0.6s ease;"/>' +
+    '</svg>'
+  );
+}
+
+function mealPreview(foods) {
+  if (!foods.length) return '';
+  const names = foods.map(f => f.name).join(', ');
+  return names.length > 42 ? names.slice(0, 42).trim() + '…' : names;
+}
+
+function mealCardHtml(meal, foods, isToday) {
+  const cals = foods.reduce((a, f) => a + (f.protein||0)*4 + (f.fat||0)*9 + (f.carbs||0)*4, 0);
+  const preview = mealPreview(foods);
+  return (
+    '<div onclick="openMealChat(\'' + meal.key + '\')" style="background:#fff;border-radius:16px;padding:14px 16px;margin-bottom:10px;box-shadow:0 2px 10px rgba(0,0,0,0.05);display:flex;align-items:center;gap:12px;cursor:pointer;">' +
+      '<div style="width:44px;height:44px;border-radius:12px;background:#F0FDF4;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;">' + meal.icon + '</div>' +
+      '<div style="flex:1;min-width:0;">' +
+        '<div style="font-size:16px;font-weight:800;color:#1E1B4B;">' + meal.label + '</div>' +
+        '<div style="font-size:13px;color:#9CA3AF;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' +
+          (preview || ('Tap to log ' + meal.label.toLowerCase())) +
+        '</div>' +
+        (foods.length ? '<div style="font-size:13px;font-weight:700;color:#16A34A;margin-top:2px;">' + Math.round(cals) + ' cal</div>' : '') +
+      '</div>' +
+      '<button onclick="event.stopPropagation();openMealChat(\'' + meal.key + '\')" style="width:34px;height:34px;border-radius:50%;background:#F3F4F6;border:none;font-size:18px;color:#6B7280;cursor:pointer;flex-shrink:0;">+</button>' +
+    '</div>'
+  );
+}
+
+function waterBottleSvg(filled) {
+  const top = filled ? '#2563EB' : '#E5E7EB';
+  const body = filled ? '#93C5FD' : '#F3F4F6';
+  return '<svg width="30" height="42" viewBox="0 0 30 42">' +
+    '<path d="M10 2h10v6l4 4v24a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V12l4-4z" fill="' + body + '" stroke="' + top + '" stroke-width="1.5"/>' +
+    '<rect x="10" y="2" width="10" height="5" fill="' + top + '"/>' +
+    '</svg>';
+}
+
+function renderWaterWins(water, goals, isToday) {
+  const total = Math.max(4, Math.ceil(goals.water / 16));
+  const filledCount = Math.round(water / 16);
+  let bottles = '';
+  for (let i = 0; i < total; i++) {
+    const filled = i < filledCount;
+    bottles += '<div ' + (isToday ? 'onclick="toggleWaterBottle(' + i + ')"' : '') + ' style="text-align:center;' + (isToday?'cursor:pointer;':'opacity:0.85;') + 'position:relative;">' +
+      waterBottleSvg(filled) +
+      (!filled && i === filledCount && isToday ? '<div style="position:absolute;top:8px;left:0;right:0;font-size:18px;color:#9CA3AF;font-weight:700;">+</div>' : '') +
+    '</div>';
+  }
+  return (
+    '<div style="margin:4px 0 2px;font-size:13px;font-weight:700;color:#6B7280;text-transform:uppercase;letter-spacing:0.5px;">Daily Wins</div>' +
+    '<div style="background:#fff;border-radius:16px;padding:14px 16px;margin-bottom:10px;box-shadow:0 2px 10px rgba(0,0,0,0.05);">' +
+      '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">' +
+        '<div style="font-size:17px;font-weight:800;">Water <span style="font-weight:600;color:#9CA3AF;font-size:14px;">(' + Math.round(water*10)/10 + ' fl.oz)</span></div>' +
+        (isToday ? '<button onclick="openWaterModal()" style="background:none;border:none;font-size:20px;color:#9CA3AF;cursor:pointer;">•••</button>' : '') +
+      '</div>' +
+      '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(36px,1fr));gap:8px;">' + bottles + '</div>' +
+    '</div>'
+  );
+}
 
 async function renderHomeNutrition() {
   const contentEl = document.getElementById('home-nutrition-content');
   if (!contentEl) return;
   contentEl.innerHTML = '<div class="loading"><span class="dot-spin"></span></div>';
   const today = getTodayKey();
-  const displayDate = journalViewingDate || today;
+  const displayDate = homeViewingDate || today;
   const isToday = displayDate === today;
   const goals = calcGoals(currentProfile);
 
@@ -1258,93 +1105,80 @@ async function renderHomeNutrition() {
   const carbs = myLog?.carbs || 0;
   const foods = myLog?.foods || [];
   const calories = (protein * 4) + (fat * 9) + (carbs * 4);
+  const remaining = goals.calories - calories;
 
-  // Date nav label
   const dateLabel = isToday ? 'Today' : new Date(displayDate + 'T12:00:00').toLocaleDateString('en-US',{weekday:'long',month:'short',day:'numeric'});
 
-  function macroRow(emoji, label, logged, goal, color, gradient, unit) {
-    unit = unit || 'g';
-    const pct = goal > 0 ? Math.round(logged/goal*100) : 0;
-    const barPct = Math.min(100, pct);
-    return '<div style="background:#fff;border-radius:14px;padding:14px;margin-bottom:10px;box-shadow:0 2px 8px rgba(0,0,0,0.05);">' +
-      '<div style="font-size:15px;font-weight:700;margin-bottom:8px;">' + emoji + ' ' + label + '</div>' +
-      '<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:10px;text-align:center;">' +
-        '<div style="background:#F9FAFB;border-radius:10px;padding:8px;">' +
-          '<div style="font-size:11px;color:#6B7280;font-weight:600;text-transform:uppercase;">Goal</div>' +
-          '<div style="font-size:16px;font-weight:800;">' + goal + unit + '</div>' +
-        '</div>' +
-        '<div style="background:#F9FAFB;border-radius:10px;padding:8px;">' +
-          '<div style="font-size:11px;color:#6B7280;font-weight:600;text-transform:uppercase;">Logged</div>' +
-          '<div style="font-size:16px;font-weight:800;color:' + color + ';">' + Math.round(logged) + unit + '</div>' +
-        '</div>' +
-        '<div style="background:#F9FAFB;border-radius:10px;padding:8px;">' +
-          '<div style="font-size:11px;color:#6B7280;font-weight:600;text-transform:uppercase;">% of Goal</div>' +
-          '<div style="font-size:16px;font-weight:800;color:' + color + ';">' + pct + '%</div>' +
-        '</div>' +
-      '</div>' +
-      '<div style="background:#F3F4F6;border-radius:20px;height:10px;overflow:hidden;">' +
-        '<div style="width:' + barPct + '%;height:100%;border-radius:20px;background:' + gradient + ';transition:width 0.5s;"></div>' +
-      '</div>' +
+  function macroCard(label, logged, goal, color) {
+    const pct = goal > 0 ? Math.min(100, Math.round(logged/goal*100)) : 0;
+    return '<div style="background:#fff;border-radius:14px;padding:12px;box-shadow:0 2px 8px rgba(0,0,0,0.05);">' +
+      '<div style="font-size:14px;font-weight:800;margin-bottom:4px;">' + label + '</div>' +
+      '<div style="font-size:13px;color:#6B7280;font-weight:600;margin-bottom:6px;">' + Math.round(logged) + '/' + Math.round(goal) + 'g</div>' +
+      '<div class="prog-wrap" style="margin:0;"><div class="prog-bar" style="width:' + pct + '%;background:' + color + ';"></div></div>' +
     '</div>';
   }
 
   contentEl.innerHTML =
-    '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;background:#fff;border-radius:14px;padding:12px 16px;box-shadow:0 2px 8px rgba(0,0,0,0.05);">' +
-      '<button onclick="changeJournalDay(-1)" style="background:#F0FDF4;border:none;border-radius:10px;padding:8px 14px;font-size:18px;cursor:pointer;color:#16A34A;">‹</button>' +
-      '<div style="text-align:center;">' +
-        '<div style="font-size:15px;font-weight:800;">' + dateLabel + '</div>' +
+    '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;background:#fff;border-radius:14px;padding:10px 16px;box-shadow:0 2px 8px rgba(0,0,0,0.05);">' +
+      '<button onclick="changeHomeDay(-1)" style="background:#F0FDF4;border:none;border-radius:10px;padding:8px 14px;font-size:18px;cursor:pointer;color:#16A34A;">‹</button>' +
+      '<div style="font-size:15px;font-weight:800;">' + dateLabel + '</div>' +
+      '<button onclick="changeHomeDay(1)" style="background:' + (isToday?'#F9FAFB':'#F0FDF4') + ';border:none;border-radius:10px;padding:8px 14px;font-size:18px;cursor:pointer;color:' + (isToday?'#D1D5DB':'#16A34A') + ';" ' + (isToday?'disabled':'') + '>›</button>' +
+    '</div>' +
+
+    // Gauge
+    '<div style="background:#fff;border-radius:16px;padding:18px 16px;margin-bottom:10px;box-shadow:0 2px 10px rgba(0,0,0,0.05);">' +
+      '<div style="position:relative;width:172px;margin:0 auto;">' +
+        circleGaugeSvg(calories, goals.calories) +
+        '<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;">' +
+          '<div style="font-size:30px;font-weight:900;color:' + (remaining<0?'#DC2626':'#1E1B4B') + ';">' + Math.round(Math.abs(remaining)) + '</div>' +
+          '<div style="font-size:12px;font-weight:700;color:#9CA3AF;text-transform:uppercase;letter-spacing:0.4px;">' + (remaining<0?'Over goal':'Remaining') + '</div>' +
+        '</div>' +
       '</div>' +
-      '<button onclick="changeJournalDay(1)" style="background:' + (isToday?'#F9FAFB':'#F0FDF4') + ';border:none;border-radius:10px;padding:8px 14px;font-size:18px;cursor:pointer;color:' + (isToday?'#D1D5DB':'#16A34A') + ';" ' + (isToday?'disabled':'') + '>›</button>' +
+      '<div style="display:flex;justify-content:space-between;margin-top:8px;">' +
+        '<div style="text-align:center;flex:1;"><div style="font-size:18px;font-weight:800;">' + Math.round(calories) + '</div><div style="font-size:11px;color:#9CA3AF;font-weight:700;text-transform:uppercase;">Consumed</div></div>' +
+        '<div style="text-align:center;flex:1;"><div style="font-size:18px;font-weight:800;">' + Math.round(goals.calories) + '</div><div style="font-size:11px;color:#9CA3AF;font-weight:700;text-transform:uppercase;">Goal cal</div></div>' +
+      '</div>' +
     '</div>' +
 
     // Macro cards
-    '<div style="margin-bottom:4px;font-size:13px;font-weight:700;color:#6B7280;text-transform:uppercase;letter-spacing:0.5px;">Today\'s Nutrition</div>' +
-    macroRow('🔥','Calories', calories, goals.calories, '#1E1B4B', 'linear-gradient(90deg,#1E1B4B,#4338CA)', ' cal') +
-    macroRow('🥩','Protein', protein, goals.protein, '#16A34A', 'linear-gradient(90deg,#16A34A,#EA580C)') +
-    macroRow('🧈','Fat', fat, goals.fat||70, '#D97706', 'linear-gradient(90deg,#D97706,#F59E0B)') +
-    macroRow('🌾','Carbs', carbs, goals.carbs||200, '#7C3AED', 'linear-gradient(90deg,#7C3AED,#A78BFA)') +
-    macroRow('💧','Water (oz)', water, goals.water, '#2563EB', 'linear-gradient(90deg,#2563EB,#38BDF8)', 'oz') +
-
-    // Food log with edit/delete
-    '<div style="background:#fff;border-radius:14px;padding:14px;margin-bottom:10px;box-shadow:0 2px 8px rgba(0,0,0,0.05);">' +
-      '<div style="font-size:14px;font-weight:700;margin-bottom:8px;">Food logged</div>' +
-      (foods.length === 0
-        ? '<div style="font-size:13px;color:#9CA3AF;font-style:italic;">Nothing logged yet</div>'
-        : foods.map((f,i) =>
-          '<div style="padding:8px 0;border-bottom:1px solid #F3F4F6;">' +
-            '<div style="display:flex;justify-content:space-between;align-items:center;">' +
-              '<span style="font-size:13px;font-weight:600;flex:1;">' + f.name + '</span>' +
-              '<div style="display:flex;gap:6px;align-items:center;">' +
-                '<span style="font-size:12px;color:#16A34A;font-weight:700;">' + Math.round(f.protein||0) + 'P</span>' +
-                '<span style="font-size:12px;color:#D97706;font-weight:700;">' + Math.round(f.fat||0) + 'F</span>' +
-                '<span style="font-size:12px;color:#7C3AED;font-weight:700;">' + Math.round(f.carbs||0) + 'C</span>' +
-                '<button onclick="editFoodInChallenge(' + i + ')" style="background:#DCFCE7;border:none;border-radius:6px;padding:4px 8px;cursor:pointer;font-size:12px;">✏️</button>' +
-                '<button onclick="deleteFoodInChallenge(' + i + ')" style="background:#FEE2E2;border:none;border-radius:6px;padding:4px 8px;cursor:pointer;font-size:12px;">🗑️</button>' +
-              '</div>' +
-            '</div>' +
-          '</div>'
-        ).join('')
-      ) +
-      '<div style="margin-top:10px;">' +
-        '<div style="font-size:11px;color:#9CA3AF;margin-bottom:6px;">Edit water for this day:</div>' +
-        '<div style="display:flex;gap:8px;">' +
-          '<input type="number" id="challenge-water-edit" placeholder="oz" value="' + Math.round(water) + '" style="width:80px;padding:6px 8px;border:1.5px solid #2563EB;border-radius:8px;font-size:14px;text-align:center;">' +
-          '<button onclick="updateWaterInChallenge()" style="padding:6px 12px;background:#2563EB;color:#fff;border:none;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;">Update 💧</button>' +
-        '</div>' +
-      '</div>' +
+    '<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:10px;">' +
+      macroCard('Carbs', carbs, goals.carbs||200, '#7C3AED') +
+      macroCard('Protein', protein, goals.protein, '#16A34A') +
+      macroCard('Fat', fat, goals.fat||70, '#D97706') +
     '</div>' +
 
-    // Quick log buttons (today only)
-    (isToday ? '<div style="display:flex;gap:10px;">' +
-      '<button onclick="goToLogTab()" style="flex:1;padding:14px;background:#DCFCE7;color:#16A34A;border:none;border-radius:12px;font-weight:700;font-size:14px;cursor:pointer;">+ Log Food</button>' +
-      '<button onclick="openWaterModal()" style="flex:1;padding:14px;background:#DBEAFE;color:#2563EB;border:none;border-radius:12px;font-weight:700;font-size:14px;cursor:pointer;">💧 Log Water</button>' +
-    '</div>' : '');
+    // Meals logged
+    '<div style="margin:4px 0 8px;font-size:13px;font-weight:700;color:#6B7280;text-transform:uppercase;letter-spacing:0.5px;">Meals Logged</div>' +
+    MEAL_TYPES.map(meal => mealCardHtml(meal, foods.filter(f => (f.meal||'snack') === meal.key), isToday)).join('') +
+
+    // Water / Daily Wins
+    renderWaterWins(water, goals, isToday);
+
+  renderMealChatLoggedIfOpen();
 }
 
+async function toggleWaterBottle(index) {
+  const today = getTodayKey();
+  const displayDate = homeViewingDate || today;
+  const { data: log } = await sb.from('daily_logs').select('*').eq('user_id', currentUser).eq('log_date', displayDate).maybeSingle();
+  const water = log?.water || 0;
+  const filledCount = Math.round(water / 16);
+  const newOz = index < filledCount ? index * 16 : (index + 1) * 16;
+  if (log) {
+    await sb.from('daily_logs').update({ water: newOz }).eq('id', log.id);
+  } else {
+    await sb.from('daily_logs').insert({ user_id: currentUser, log_date: displayDate, protein: 0, water: newOz, fat: 0, carbs: 0, foods: [] });
+  }
+  renderHomeNutrition();
+}
 
-// ─── CHALLENGE DAY EDITING ────────────────────────────────────────────────
+function refreshAfterLogEdit() {
+  renderHomeNutrition();
+}
+
+// ─── FOOD ITEM EDITING (used from the meal logging screen) ────────────────
 async function editFoodInChallenge(index) {
-  const displayDate = journalViewingDate || getTodayKey();
+  const displayDate = homeViewingDate || getTodayKey();
   const { data: log } = await sb.from('daily_logs').select('*').eq('user_id', currentUser).eq('log_date', displayDate).maybeSingle();
   if (!log) return;
   const foods = log.foods || [];
@@ -1375,7 +1209,7 @@ async function editFoodInChallenge(index) {
 }
 
 async function saveFoodEditChallenge(index) {
-  const displayDate = journalViewingDate || getTodayKey();
+  const displayDate = homeViewingDate || getTodayKey();
   const newProtein = parseFloat(document.getElementById('edit-challenge-protein').value) || 0;
   const newFat = parseFloat(document.getElementById('edit-challenge-fat').value) || 0;
   const newCarbs = parseFloat(document.getElementById('edit-challenge-carbs').value) || 0;
@@ -1394,12 +1228,12 @@ async function saveFoodEditChallenge(index) {
     carbs: Math.max(0, (log.carbs||0) + carbsDiff)
   }).eq('id', log.id);
   closeEditModal();
-  renderFoodJournal();
+  refreshAfterLogEdit();
 }
 
 async function deleteFoodInChallenge(index) {
   if (!confirm('Delete this food item?')) return;
-  const displayDate = journalViewingDate || getTodayKey();
+  const displayDate = homeViewingDate || getTodayKey();
   const { data: log } = await sb.from('daily_logs').select('*').eq('user_id', currentUser).eq('log_date', displayDate).maybeSingle();
   if (!log) return;
   const foods = log.foods || [];
@@ -1410,32 +1244,20 @@ async function deleteFoodInChallenge(index) {
     fat: Math.max(0, (log.fat||0) - (removed.fat||0)),
     carbs: Math.max(0, (log.carbs||0) - (removed.carbs||0))
   }).eq('id', log.id);
-  renderFoodJournal();
-}
-
-async function updateWaterInChallenge() {
-  const oz = parseFloat(document.getElementById('challenge-water-edit')?.value) || 0;
-  const displayDate = journalViewingDate || getTodayKey();
-  const { data: log } = await sb.from('daily_logs').select('*').eq('user_id', currentUser).eq('log_date', displayDate).maybeSingle();
-  if (log) {
-    await sb.from('daily_logs').update({ water: oz }).eq('id', log.id);
-  } else {
-    await sb.from('daily_logs').insert({ user_id: currentUser, log_date: displayDate, protein: 0, water: oz, fat: 0, carbs: 0, foods: [] });
-  }
-  renderFoodJournal();
+  refreshAfterLogEdit();
 }
 
 function closeEditModal() { const m = document.getElementById('food-edit-modal'); if (m) m.remove(); }
 
-function changeJournalDay(delta) {
+function changeHomeDay(delta) {
   const today = getTodayKey();
-  const base = journalViewingDate || today;
+  const base = homeViewingDate || today;
   const d = new Date(base + 'T12:00:00');
   d.setDate(d.getDate() + delta);
   const newDate = d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
   if (newDate > today) return;
-  journalViewingDate = newDate === today ? null : newDate;
-  renderFoodJournal();
+  homeViewingDate = newDate === today ? null : newDate;
+  refreshAfterLogEdit();
 }
 
 
@@ -1732,15 +1554,13 @@ async function addSearchedFood() {
   const fat = parseFloat(document.getElementById('search-food-fat')?.value) || 0;
   const carbs = parseFloat(document.getElementById('search-food-carbs')?.value) || 0;
   if (!name) return;
-  await addFoodToLog(name, protein, fat, carbs);
+  await addFoodToLog(name, protein, fat, carbs, currentMealChat?.mealType || 'snack');
   document.getElementById('food-search-results').style.display = 'none';
   document.getElementById('food-search-input').value = '';
   document.getElementById('food-search-status').style.display = 'none';
   window._foodSearchResults = [];
+  renderMealChatLoggedIfOpen();
 }
-
-
-function goToLogTab() { showTab("tab-log", document.querySelector(".nav-item:nth-child(2)")); }
 
 
 // ─── AI COACH ─────────────────────────────────────────────────────────────
@@ -2074,6 +1894,32 @@ async function useCalculatorMacros() {
 
 // ─── FOOD HISTORY ────────────────────────────────────────────────────────────
 
+async function getUniqueFoodHistory() {
+  const since = new Date();
+  since.setDate(since.getDate() - 90);
+  const sinceKey = since.getFullYear() + '-' + String(since.getMonth()+1).padStart(2,'0') + '-' + String(since.getDate()).padStart(2,'0');
+
+  const { data: logs } = await sb.from('daily_logs')
+    .select('foods, log_date')
+    .eq('user_id', currentUser)
+    .gte('log_date', sinceKey)
+    .order('log_date', { ascending: false });
+
+  if (!logs || logs.length === 0) return [];
+
+  const foodMap = {};
+  logs.forEach(log => {
+    (log.foods || []).forEach(food => {
+      if (!food.name) return;
+      const key = food.name.toLowerCase() + '|' + (food.meal||'snack');
+      if (!foodMap[key] || log.log_date > foodMap[key].log_date) {
+        foodMap[key] = { ...food, log_date: log.log_date };
+      }
+    });
+  });
+  return Object.values(foodMap);
+}
+
 async function searchFoodHistory() {
   const query = document.getElementById('history-search-input')?.value?.trim().toLowerCase();
   const resultsEl = document.getElementById('history-results');
@@ -2087,36 +1933,14 @@ async function searchFoodHistory() {
   resultsEl.innerHTML = '<div style="padding:10px;color:#9CA3AF;font-size:13px;text-align:center;">Searching...</div>';
 
   try {
-    // Fetch user's food logs from last 90 days
-    const since = new Date();
-    since.setDate(since.getDate() - 90);
-    const sinceKey = since.getFullYear() + '-' + String(since.getMonth()+1).padStart(2,'0') + '-' + String(since.getDate()).padStart(2,'0');
-
-    const { data: logs } = await sb.from('daily_logs')
-      .select('foods, log_date')
-      .eq('user_id', currentUser)
-      .gte('log_date', sinceKey)
-      .order('log_date', { ascending: false });
-
-    if (!logs || logs.length === 0) {
+    const allFoods = await getUniqueFoodHistory();
+    if (allFoods.length === 0) {
       resultsEl.innerHTML = '<div style="padding:10px;color:#9CA3AF;font-size:13px;text-align:center;">No food history yet. Start logging!</div>';
       return;
     }
 
-    // Build a map of food name -> most recent entry
-    const foodMap = {};
-    logs.forEach(log => {
-      (log.foods || []).forEach(food => {
-        if (!food.name) return;
-        const key = food.name.toLowerCase();
-        if (!foodMap[key] || log.log_date > foodMap[key].log_date) {
-          foodMap[key] = { ...food, log_date: log.log_date };
-        }
-      });
-    });
-
     // Filter by query
-    const matches = Object.values(foodMap).filter(f =>
+    const matches = allFoods.filter(f =>
       f.name.toLowerCase().includes(query)
     ).sort((a,b) => b.log_date.localeCompare(a.log_date)).slice(0, 15);
 
@@ -2159,7 +1983,8 @@ async function addHistoryFood(btn) {
   const fat = parseFloat(document.getElementById(id + '-f')?.value) || 0;
   const carbs = parseFloat(document.getElementById(id + '-c')?.value) || 0;
 
-  await addFoodToLog(name, protein, fat, carbs);
+  await addFoodToLog(name, protein, fat, carbs, currentMealChat?.mealType || 'snack');
+  renderMealChatLoggedIfOpen();
 
   // Show success feedback
   btn.textContent = '✅ Added!';
@@ -2170,314 +1995,364 @@ async function addHistoryFood(btn) {
   }, 2000);
 }
 
-function doLogout() { currentUser = null; currentProfile = null; pendingAiFood = null; pendingBarcodeFood = null; clearSession(); stopScanner(); showScreen('screen-splash'); }
+function doLogout() { currentUser = null; currentProfile = null; pendingBarcodeFood = null; clearSession(); stopScanner(); showScreen('screen-splash'); }
 
 
-// ─── AI CHAT ──────────────────────────────────────────────────────────────
-let chatHistory = [];
-let pendingChatFood = null;
+// ─── MEAL LOGGING CHAT (unified text + photo + barcode + search + history + manual) ──
+let currentMealChat = null; // { mealType, mode: 'text'|'photo'|null, history: [] }
+let mealChatPendingFoods = [];
+let recognitionInstance = null;
 
-function addChatBubble(text, role) {
-  const wrap = document.getElementById('chat-wrap');
-  wrap.classList.add('open');
-  const bubble = document.createElement('div');
-  bubble.className = 'chat-bubble ' + role;
-  bubble.textContent = text;
-  wrap.appendChild(bubble);
-  wrap.scrollTop = wrap.scrollHeight;
-  return bubble;
-}
-
-async function sendChat() {
-  const input = document.getElementById('chat-input');
-  const text = input.value.trim();
-  if (!text) return;
-  input.value = '';
-  input.placeholder = 'Reply...';
-
-  addChatBubble(text, 'user');
-  chatHistory.push({ role: 'user', content: text });
-
-  const typing = addChatBubble('Thinking...', 'typing');
-
-  try {
-    const resp = await fetch('/api/chat', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ messages: chatHistory })
-    });
-    const data = await resp.json();
-    typing.remove();
-
-    if (data.error) { addChatBubble('Sorry, something went wrong. Try again!', 'ai'); return; }
-
-    const aiText = data.text;
-    chatHistory.push({ role: 'assistant', content: aiText });
-
-    // Check if AI has given a final estimate
-    // Parse MACRO_ESTIMATE: [protein]g protein, [fat]g fat, [carbs]g carbs - [food name]
-    const estimateMatch = aiText.match(/MACRO_ESTIMATE:\s*(\d+)g protein,?\s*(\d+)g fat,?\s*(\d+)g carbs\s*-\s*(.+)/i);
-    if (estimateMatch) {
-      const protein = parseInt(estimateMatch[1]);
-      const fat = parseInt(estimateMatch[2]);
-      const carbs = parseInt(estimateMatch[3]);
-      const foodName = estimateMatch[4].trim();
-      pendingChatFood = { name: foodName, protein, fat, carbs };
-      const displayText = aiText.replace(/MACRO_ESTIMATE:[^\n]+/i, '').trim();
-      addChatBubble(displayText, 'ai');
-      // Show editable breakdown like photo analyzer
-      showChatFoodBreakdown([pendingChatFood]);
-      document.getElementById('chat-add-btn').style.display = 'block';
-      document.getElementById('chat-input-row').style.display = 'none';
-    } else {
-      addChatBubble(aiText, 'ai');
-    }
-  } catch (e) {
-    typing.remove();
-    addChatBubble('Connection error. Try again!', 'ai');
-  }
-}
-
-
-let pendingChatFoods = [];
-
-function showChatFoodBreakdown(foods) {
-  pendingChatFoods = foods;
-  const wrap = document.getElementById('chat-food-breakdown');
-  if (!wrap) return;
-  wrap.style.display = 'block';
-  wrap.innerHTML = `
-    <div style="font-size:13px;font-weight:700;color:var(--muted);margin-bottom:8px;text-transform:uppercase;letter-spacing:0.5px;">Adjust if needed:</div>
-    ${foods.map((f,i) => `
-      <div style="background:#F9FAFB;border-radius:10px;padding:10px;margin-bottom:8px;">
-        <div style="display:flex;gap:8px;margin-bottom:6px;">
-          <input value="${f.name}" onchange="pendingChatFoods[${i}].name=this.value"
-            style="flex:1;border:1.5px solid #E5E7EB;border-radius:8px;padding:8px;font-size:14px;background:#fff;">
-        </div>
-        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;">
-          <div><div style="font-size:10px;color:var(--muted);font-weight:600;margin-bottom:2px;">PROTEIN</div>
-          <input type="number" value="${f.protein||0}" onchange="pendingChatFoods[${i}].protein=parseFloat(this.value)||0"
-            style="width:100%;border:1.5px solid #16A34A;border-radius:8px;padding:6px;font-size:14px;font-weight:700;color:#16A34A;text-align:center;background:#fff;"></div>
-          <div><div style="font-size:10px;color:var(--muted);font-weight:600;margin-bottom:2px;">FAT</div>
-          <input type="number" value="${f.fat||0}" onchange="pendingChatFoods[${i}].fat=parseFloat(this.value)||0"
-            style="width:100%;border:1.5px solid #D97706;border-radius:8px;padding:6px;font-size:14px;font-weight:700;color:#D97706;text-align:center;background:#fff;"></div>
-          <div><div style="font-size:10px;color:var(--muted);font-weight:600;margin-bottom:2px;">CARBS</div>
-          <input type="number" value="${f.carbs||0}" onchange="pendingChatFoods[${i}].carbs=parseFloat(this.value)||0"
-            style="width:100%;border:1.5px solid #7C3AED;border-radius:8px;padding:6px;font-size:14px;font-weight:700;color:#7C3AED;text-align:center;background:#fff;"></div>
-        </div>
-      </div>`).join('')}
-    <div style="text-align:right;font-size:14px;font-weight:800;color:#16A34A;margin-top:4px;">
-      Protein: ${foods.reduce((a,f)=>a+(parseFloat(f.protein)||0),0)}g · Fat: ${foods.reduce((a,f)=>a+(parseFloat(f.fat)||0),0)}g · Carbs: ${foods.reduce((a,f)=>a+(parseFloat(f.carbs)||0),0)}g
-    </div>`;
-}
-
-async function addChatFood() {
-  const foods = pendingChatFoods.length > 0 ? pendingChatFoods : (pendingChatFood ? [pendingChatFood] : []);
-  if (!foods.length) return;
-  for (const food of foods) {
-    if (food.name) await addFoodToLog(food.name, food.protein||0, food.fat||0, food.carbs||0);
-  }
-  // Reset chat
-  chatHistory = [];
-  pendingChatFood = null;
-  pendingChatFoods = [];
-  const breakdown = document.getElementById('chat-food-breakdown');
-  if (breakdown) { breakdown.style.display = 'none'; breakdown.innerHTML = ''; }
-  document.getElementById('chat-wrap').innerHTML = '';
-  document.getElementById('chat-wrap').classList.remove('open');
-  document.getElementById('chat-input').placeholder = 'e.g. I ate a turkey sandwich...';
-  document.getElementById('chat-add-btn').style.display = 'none';
-  document.getElementById('chat-input-row').style.display = 'flex';
-  addChatBubble('Added! What else did you eat?', 'ai');
-  document.getElementById('chat-wrap').classList.add('open');
-}
-
-
-// ─── FOOD LOG EDIT/DELETE ─────────────────────────────────────────────────
-async function editFoodItem(index) {
-  
+function openMealChat(mealType) {
+  currentMealChat = { mealType, mode: null, history: [] };
+  mealChatPendingFoods = [];
+  pendingBarcodeFood = null;
+  const meta = MEAL_TYPES.find(m => m.key === mealType);
+  document.getElementById('meal-chat-title').textContent = meta.label;
+  document.getElementById('meal-chat-icon').textContent = meta.icon;
   const today = getTodayKey();
-  const { data: log } = await sb.from('daily_logs').select('*').eq('user_id', currentUser).eq('log_date', today).maybeSingle();
-  if (!log) return;
-  const foods = log.foods || [];
-  const food = foods[index];
-  if (!food) return;
-  const newName = prompt('Edit food name:', food.name);
-  if (newName === null) return;
-  const newProtein = parseFloat(prompt('Edit protein (grams):', food.protein));
-  if (isNaN(newProtein)) return;
-  const oldProtein = food.protein;
-  foods[index] = { name: newName || food.name, protein: newProtein };
-  const proteinDiff = newProtein - oldProtein;
-  await sb.from('daily_logs').update({ foods, protein: log.protein + proteinDiff }).eq('id', log.id);
-  renderHome();
+  const displayDate = homeViewingDate || today;
+  document.getElementById('meal-chat-date').textContent = displayDate === today ? 'Today' : new Date(displayDate+'T12:00:00').toLocaleDateString('en-US',{weekday:'long',month:'short',day:'numeric'});
+  document.getElementById('meal-chat-wrap').innerHTML = '';
+  document.getElementById('meal-chat-breakdown').style.display = 'none';
+  document.getElementById('meal-chat-breakdown').innerHTML = '';
+  document.getElementById('meal-chat-input').value = '';
+  document.getElementById('meal-chat-input').placeholder = 'What do you want to track?';
+  document.getElementById('meal-camera-menu').style.display = 'none';
+  const panel = document.getElementById('meal-chat-extra-panel');
+  panel.innerHTML = ''; panel.dataset.tool = '';
+  resetMealPhotoPreview();
+  renderMealChatChips();
+  renderMealChatLogged();
+  document.getElementById('screen-meal-chat').style.display = 'flex';
 }
 
-async function deleteFoodItem(index) {
-  if (!confirm('Remove this food from your log?')) return;
-  const logDate = viewingDate || getTodayKey();
-  const { data: log } = await sb.from('daily_logs').select('*').eq('user_id', currentUser).eq('log_date', logDate).maybeSingle();
-  if (!log) return;
-  const foods = log.foods || [];
-  const removed = foods.splice(index, 1)[0];
-  await sb.from('daily_logs').update({ foods, protein: Math.max(0, log.protein - removed.protein) }).eq('id', log.id);
-  renderHome();
+function closeMealChat() {
+  document.getElementById('screen-meal-chat').style.display = 'none';
+  if (recognitionInstance) { try { recognitionInstance.stop(); } catch(e) {} }
+  currentMealChat = null;
 }
 
-// ─── AI PHOTO CHAT ────────────────────────────────────────────────────────
-let photoChatHistory = [];
-let photoChatImageData = null;
-let photoChatMediaType = null;
-let pendingPhotoFoods = [];
+function renderMealChatLoggedIfOpen() {
+  if (currentMealChat && document.getElementById('screen-meal-chat').style.display === 'flex') renderMealChatLogged();
+}
 
-function addPhotoChatBubble(text, role) {
-  const wrap = document.getElementById('photo-chat-wrap');
-  wrap.classList.add('open');
+async function renderMealChatLogged() {
+  if (!currentMealChat) return;
+  const today = getTodayKey();
+  const displayDate = homeViewingDate || today;
+  const { data: log } = await sb.from('daily_logs').select('*').eq('user_id', currentUser).eq('log_date', displayDate).maybeSingle();
+  const foods = (log?.foods || []);
+  const mealFoods = foods.map((f,i) => ({ ...f, _idx: i })).filter(f => (f.meal||'snack') === currentMealChat.mealType);
+  const el = document.getElementById('meal-chat-logged');
+  if (!el) return;
+  if (mealFoods.length === 0) { el.innerHTML = ''; return; }
+  const meta = MEAL_TYPES.find(m => m.key === currentMealChat.mealType);
+  el.innerHTML = '<div style="font-size:12px;font-weight:700;color:#9CA3AF;text-transform:uppercase;margin-bottom:6px;">Logged for ' + meta.label.toLowerCase() + '</div>' +
+    '<div style="background:#fff;border-radius:14px;padding:4px 14px;margin-bottom:12px;box-shadow:0 2px 8px rgba(0,0,0,0.05);">' +
+    mealFoods.map(f =>
+      '<div style="padding:10px 0;border-bottom:1px solid #F3F4F6;display:flex;justify-content:space-between;align-items:center;">' +
+        '<span style="font-size:14px;font-weight:600;flex:1;">' + f.name + '</span>' +
+        '<div style="display:flex;gap:6px;align-items:center;">' +
+          '<span style="font-size:12px;color:#16A34A;font-weight:700;">' + Math.round(f.protein||0) + 'P</span>' +
+          '<span style="font-size:12px;color:#D97706;font-weight:700;">' + Math.round(f.fat||0) + 'F</span>' +
+          '<span style="font-size:12px;color:#7C3AED;font-weight:700;">' + Math.round(f.carbs||0) + 'C</span>' +
+          '<button onclick="editFoodInChallenge(' + f._idx + ')" style="background:#DCFCE7;border:none;border-radius:6px;padding:4px 8px;cursor:pointer;font-size:12px;">✏️</button>' +
+          '<button onclick="deleteFoodInChallenge(' + f._idx + ')" style="background:#FEE2E2;border:none;border-radius:6px;padding:4px 8px;cursor:pointer;font-size:12px;">🗑️</button>' +
+        '</div>' +
+      '</div>'
+    ).join('') +
+    '</div>';
+}
+
+async function renderMealChatChips() {
+  const el = document.getElementById('meal-chat-chips');
+  if (!el || !currentMealChat) return;
+  el.innerHTML = '';
+  try {
+    const allFoods = await getUniqueFoodHistory();
+    const forMeal = allFoods.filter(f => (f.meal||'snack') === currentMealChat.mealType)
+      .sort((a,b) => b.log_date.localeCompare(a.log_date)).slice(0, 4);
+    if (!forMeal.length) return;
+    window._mealChatChipFoods = forMeal;
+    el.innerHTML = '<div style="font-size:12px;font-weight:700;color:#9CA3AF;text-transform:uppercase;margin-bottom:6px;">Often tracked for ' + currentMealChat.mealType + '</div>' +
+      '<div style="display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;">' +
+      forMeal.map((f,i) =>
+        '<button onclick="logQuickChip(' + i + ')" style="flex-shrink:0;max-width:200px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:10px 14px;border-radius:14px;background:#F9FAFB;border:1px solid #E5E7EB;font-size:13px;font-weight:600;color:#1E1B4B;cursor:pointer;">' + f.name + '</button>'
+      ).join('') +
+      '</div>';
+  } catch(e) {}
+}
+
+async function logQuickChip(i) {
+  const f = window._mealChatChipFoods && window._mealChatChipFoods[i];
+  if (!f || !currentMealChat) return;
+  await addFoodToLog(f.name, f.protein||0, f.fat||0, f.carbs||0, currentMealChat.mealType);
+  renderMealChatLogged();
+  addMealChatBubble('Added ' + f.name + ' \u2713', 'ai');
+}
+
+function addMealChatBubble(text, role) {
+  const wrap = document.getElementById('meal-chat-wrap');
   const bubble = document.createElement('div');
   bubble.className = 'chat-bubble ' + role;
   bubble.textContent = text;
   wrap.appendChild(bubble);
-  wrap.scrollTop = wrap.scrollHeight;
+  const scroll = document.getElementById('meal-chat-scroll');
+  if (scroll) scroll.scrollTop = scroll.scrollHeight;
   return bubble;
 }
 
-async function startPhotoChat(input) {
-  if (!input.files || !input.files[0]) return;
-  const file = input.files[0];
-  // Show preview
-  const reader = new FileReader();
-  reader.onload = e => {
-    document.getElementById('photo-preview').src = e.target.result;
-    document.getElementById('photo-preview-wrap').style.display = 'block';
-  };
-  reader.readAsDataURL(file);
-  // Reset chat
-  resetPhotoChat(false);
-  photoChatHistory = [];
-  photoChatImageData = await toBase64(file);
-  photoChatMediaType = file.type || 'image/jpeg';
-  const typing = addPhotoChatBubble('Analyzing your photo...', 'typing');
-  try {
-    const resp = await fetch('/api/photo-chat', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ imageData: photoChatImageData, mediaType: photoChatMediaType, messages: [] })
-    });
-    const data = await resp.json();
-    typing.remove();
-    if (data.error) { addPhotoChatBubble('Sorry, could not analyze photo. Try again!', 'ai'); return; }
-    handlePhotoChatResponse(data.text);
-  } catch(e) {
-    typing.remove();
-    addPhotoChatBubble('Connection error. Try again!', 'ai');
-  }
-}
-
-async function sendPhotoChat() {
-  const input = document.getElementById('photo-chat-input');
+async function sendMealChatText() {
+  const input = document.getElementById('meal-chat-input');
   const text = input.value.trim();
-  if (!text) return;
+  if (!text || !currentMealChat) return;
   input.value = '';
-  addPhotoChatBubble(text, 'user');
-  photoChatHistory.push({ role: 'user', content: text });
-  const typing = addPhotoChatBubble('Thinking...', 'typing');
+  addMealChatBubble(text, 'user');
+  currentMealChat.history.push({ role: 'user', content: text });
+  const typing = addMealChatBubble('Thinking...', 'typing');
+  const endpoint = currentMealChat.mode === 'photo' ? '/api/photo-chat' : '/api/chat';
   try {
-    const resp = await fetch('/api/photo-chat', {
+    const resp = await fetch(endpoint, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ messages: photoChatHistory })
+      body: JSON.stringify({ messages: currentMealChat.history })
     });
     const data = await resp.json();
     typing.remove();
-    if (data.error) { addPhotoChatBubble('Sorry, something went wrong.', 'ai'); return; }
-    handlePhotoChatResponse(data.text);
+    if (data.error) { addMealChatBubble('Sorry, something went wrong. Try again!', 'ai'); return; }
+    handleMealChatResponse(data.text);
   } catch(e) {
     typing.remove();
-    addPhotoChatBubble('Connection error. Try again!', 'ai');
+    addMealChatBubble('Connection error. Try again!', 'ai');
   }
 }
 
-function handlePhotoChatResponse(text) {
-  photoChatHistory.push({ role: 'assistant', content: text });
-  // Check for food breakdown JSON
+function handleMealChatResponse(text) {
+  currentMealChat.history.push({ role: 'assistant', content: text });
   const jsonMatch = text.match(/FOOD_BREAKDOWN_JSON:\s*(\[\s*[\s\S]*?\])/m);
   if (jsonMatch) {
     try {
       const foods = JSON.parse(jsonMatch[1].trim());
-      pendingPhotoFoods = foods;
       const displayText = text.replace(/FOOD_BREAKDOWN_JSON:[\s\S]*/, '').trim();
-      addPhotoChatBubble(displayText || 'Here is what I found! Adjust protein amounts below:', 'ai');
-      showFoodBreakdown(foods);
-      document.getElementById('photo-chat-input-row').style.display = 'none';
-      document.getElementById('photo-add-btn').style.display = 'block';
-      document.getElementById('photo-reset-btn').style.display = 'block';
-    } catch(e) {
-      addPhotoChatBubble(text, 'ai');
-      document.getElementById('photo-chat-input-row').style.display = 'flex';
-    }
-  } else {
-    addPhotoChatBubble(text, 'ai');
-    document.getElementById('photo-chat-input-row').style.display = 'flex';
-    document.getElementById('photo-chat-input').focus();
+      addMealChatBubble(displayText || 'Here is what I found! Adjust if needed:', 'ai');
+      showMealChatBreakdown(foods);
+      return;
+    } catch(e) {}
   }
+  const estimateMatch = text.match(/MACRO_ESTIMATE:\s*(\d+)g protein,?\s*(\d+)g fat,?\s*(\d+)g carbs\s*-\s*(.+)/i);
+  if (estimateMatch) {
+    const protein = parseInt(estimateMatch[1]);
+    const fat = parseInt(estimateMatch[2]);
+    const carbs = parseInt(estimateMatch[3]);
+    const foodName = estimateMatch[4].trim();
+    const displayText = text.replace(/MACRO_ESTIMATE:[^\n]+/i, '').trim();
+    addMealChatBubble(displayText, 'ai');
+    showMealChatBreakdown([{ name: foodName, protein, fat, carbs }]);
+    return;
+  }
+  addMealChatBubble(text, 'ai');
 }
 
-function showFoodBreakdown(foods) {
-  const wrap = document.getElementById('photo-food-breakdown');
+function showMealChatBreakdown(foods) {
+  mealChatPendingFoods = foods;
+  const wrap = document.getElementById('meal-chat-breakdown');
   wrap.style.display = 'block';
-  wrap.innerHTML = `
-    <div style="font-size:13px;font-weight:700;color:var(--muted);margin-bottom:8px;text-transform:uppercase;letter-spacing:0.5px;">Adjust if needed:</div>
-    ${foods.map((f,i) => `
-      <div style="background:#F9FAFB;border-radius:10px;padding:10px;margin-bottom:8px;">
-        <div style="display:flex;gap:8px;margin-bottom:6px;">
-          <input value="${f.name}" onchange="pendingPhotoFoods[${i}].name=this.value"
-            style="flex:1;border:1.5px solid #E5E7EB;border-radius:8px;padding:8px;font-size:14px;background:#fff;">
-          <button onclick="pendingPhotoFoods.splice(${i},1);showFoodBreakdown(pendingPhotoFoods)"
-            style="background:#FEE2E2;border:none;border-radius:8px;padding:6px 8px;cursor:pointer;color:#991B1B;">🗑️</button>
-        </div>
-        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;">
-          <div><div style="font-size:10px;color:var(--muted);font-weight:600;margin-bottom:2px;">PROTEIN</div>
-          <input type="number" value="${f.protein}" onchange="pendingPhotoFoods[${i}].protein=parseFloat(this.value)||0"
-            style="width:100%;border:1.5px solid #16A34A;border-radius:8px;padding:6px;font-size:14px;font-weight:700;color:#16A34A;text-align:center;background:#fff;"></div>
-          <div><div style="font-size:10px;color:var(--muted);font-weight:600;margin-bottom:2px;">FAT</div>
-          <input type="number" value="${f.fat||0}" onchange="pendingPhotoFoods[${i}].fat=parseFloat(this.value)||0"
-            style="width:100%;border:1.5px solid #D97706;border-radius:8px;padding:6px;font-size:14px;font-weight:700;color:#D97706;text-align:center;background:#fff;"></div>
-          <div><div style="font-size:10px;color:var(--muted);font-weight:600;margin-bottom:2px;">CARBS</div>
-          <input type="number" value="${f.carbs||0}" onchange="pendingPhotoFoods[${i}].carbs=parseFloat(this.value)||0"
-            style="width:100%;border:1.5px solid #7C3AED;border-radius:8px;padding:6px;font-size:14px;font-weight:700;color:#7C3AED;text-align:center;background:#fff;"></div>
-        </div>
-      </div>`).join('')}
-    <div style="text-align:right;font-size:14px;font-weight:800;color:#16A34A;margin-top:4px;">
-      Protein: ${foods.reduce((a,f)=>a+(parseFloat(f.protein)||0),0)}g · Fat: ${foods.reduce((a,f)=>a+(parseFloat(f.fat)||0),0)}g · Carbs: ${foods.reduce((a,f)=>a+(parseFloat(f.carbs)||0),0)}g
-    </div>`;
+  wrap.innerHTML = '<div style="font-size:13px;font-weight:700;color:var(--muted);margin-bottom:8px;text-transform:uppercase;letter-spacing:0.5px;">Adjust if needed:</div>' +
+    foods.map((f,i) =>
+      '<div style="background:#F9FAFB;border-radius:10px;padding:10px;margin-bottom:8px;">' +
+        '<div style="display:flex;gap:8px;margin-bottom:6px;">' +
+          '<input value="' + f.name + '" onchange="mealChatPendingFoods[' + i + '].name=this.value" style="flex:1;border:1.5px solid #E5E7EB;border-radius:8px;padding:8px;font-size:14px;background:#fff;">' +
+          '<button onclick="mealChatPendingFoods.splice(' + i + ',1);showMealChatBreakdown(mealChatPendingFoods)" style="background:#FEE2E2;border:none;border-radius:8px;padding:6px 8px;cursor:pointer;color:#991B1B;">\uD83D\uDDD1\uFE0F</button>' +
+        '</div>' +
+        '<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;">' +
+          '<div><div style="font-size:10px;color:var(--muted);font-weight:600;margin-bottom:2px;">PROTEIN</div>' +
+          '<input type="number" value="' + (f.protein||0) + '" onchange="mealChatPendingFoods[' + i + '].protein=parseFloat(this.value)||0" style="width:100%;border:1.5px solid #16A34A;border-radius:8px;padding:6px;font-size:14px;font-weight:700;color:#16A34A;text-align:center;background:#fff;"></div>' +
+          '<div><div style="font-size:10px;color:var(--muted);font-weight:600;margin-bottom:2px;">FAT</div>' +
+          '<input type="number" value="' + (f.fat||0) + '" onchange="mealChatPendingFoods[' + i + '].fat=parseFloat(this.value)||0" style="width:100%;border:1.5px solid #D97706;border-radius:8px;padding:6px;font-size:14px;font-weight:700;color:#D97706;text-align:center;background:#fff;"></div>' +
+          '<div><div style="font-size:10px;color:var(--muted);font-weight:600;margin-bottom:2px;">CARBS</div>' +
+          '<input type="number" value="' + (f.carbs||0) + '" onchange="mealChatPendingFoods[' + i + '].carbs=parseFloat(this.value)||0" style="width:100%;border:1.5px solid #7C3AED;border-radius:8px;padding:6px;font-size:14px;font-weight:700;color:#7C3AED;text-align:center;background:#fff;"></div>' +
+        '</div>' +
+      '</div>'
+    ).join('') +
+    '<button class="chat-add-btn" style="display:block;" onclick="confirmMealChatFoods()">Add to log \u2713</button>';
 }
 
-async function addPhotoFoods() {
-  for (const food of pendingPhotoFoods) {
-    if (food.name) await addFoodToLog(food.name, food.protein||0, food.fat||0, food.carbs||0);
+async function confirmMealChatFoods() {
+  if (!mealChatPendingFoods.length || !currentMealChat) return;
+  for (const food of mealChatPendingFoods) {
+    if (food.name) await addFoodToLog(food.name, food.protein||0, food.fat||0, food.carbs||0, currentMealChat.mealType);
   }
-  resetPhotoChat(true);
+  currentMealChat.history = [];
+  currentMealChat.mode = null;
+  mealChatPendingFoods = [];
+  document.getElementById('meal-chat-wrap').innerHTML = '';
+  const bd = document.getElementById('meal-chat-breakdown');
+  bd.style.display = 'none'; bd.innerHTML = '';
+  document.getElementById('meal-chat-input').value = '';
+  resetMealPhotoPreview();
+  renderMealChatLogged();
+  renderMealChatChips();
+  addMealChatBubble('Added! What else did you eat?', 'ai');
 }
 
-function resetPhotoChat(showMsg = false) {
-  photoChatHistory = [];
-  photoChatImageData = null;
-  pendingPhotoFoods = [];
-  const wrap = document.getElementById('photo-chat-wrap');
-  wrap.innerHTML = '';
-  wrap.classList.remove('open');
-  document.getElementById('photo-food-breakdown').style.display = 'none';
-  document.getElementById('photo-food-breakdown').innerHTML = '';
-  document.getElementById('photo-chat-input-row').style.display = 'none';
-  document.getElementById('photo-add-btn').style.display = 'none';
-  document.getElementById('photo-reset-btn').style.display = 'none';
-  document.getElementById('photo-preview-wrap').style.display = 'none';
-  document.getElementById('photo-input').value = '';
-  if (document.getElementById('photo-input-gallery')) document.getElementById('photo-input-gallery').value = '';
-  if (showMsg) {
-    wrap.classList.add('open');
-    addPhotoChatBubble('Added to your log! Take another photo?', 'ai');
+// ─── MEAL CHAT: PHOTO ───────────────────────────────────────────────────────
+function toggleMealCameraMenu() {
+  const menu = document.getElementById('meal-camera-menu');
+  menu.style.display = (menu.style.display === 'none' || !menu.style.display) ? 'flex' : 'none';
+}
+
+async function handleMealPhoto(input) {
+  if (!input.files || !input.files[0] || !currentMealChat) return;
+  document.getElementById('meal-camera-menu').style.display = 'none';
+  const file = input.files[0];
+  const reader = new FileReader();
+  reader.onload = e => {
+    document.getElementById('meal-photo-preview').src = e.target.result;
+    document.getElementById('meal-photo-preview-wrap').style.display = 'block';
+  };
+  reader.readAsDataURL(file);
+  currentMealChat.mode = 'photo';
+  currentMealChat.history = [];
+  document.getElementById('meal-chat-wrap').innerHTML = '';
+  const imageData = await toBase64(file);
+  const mediaType = file.type || 'image/jpeg';
+  const typing = addMealChatBubble('Analyzing your photo...', 'typing');
+  try {
+    const resp = await fetch('/api/photo-chat', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ imageData, mediaType, messages: [] })
+    });
+    const data = await resp.json();
+    typing.remove();
+    if (data.error) { addMealChatBubble('Sorry, could not analyze photo. Try again!', 'ai'); return; }
+    handleMealChatResponse(data.text);
+  } catch(e) {
+    typing.remove();
+    addMealChatBubble('Connection error. Try again!', 'ai');
   }
+}
+
+function resetMealPhotoPreview() {
+  const wrap = document.getElementById('meal-photo-preview-wrap');
+  if (wrap) wrap.style.display = 'none';
+  ['meal-photo-input','meal-photo-gallery'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
+}
+
+function startMealBarcodeMode() {
+  document.getElementById('meal-camera-menu').style.display = 'none';
+  const panel = document.getElementById('meal-chat-extra-panel');
+  panel.dataset.tool = 'barcode';
+  panel.innerHTML = buildBarcodePanelHtml();
+}
+
+// ─── MEAL CHAT: SECONDARY TOOLS (search / history / manual / barcode) ─────
+function buildBarcodePanelHtml() {
+  return '<div class="log-method" style="margin-bottom:10px;">' +
+    '<div class="method-header">' +
+      '<div class="method-icon" style="background:var(--green-light);color:var(--green)"><i class="ti ti-barcode"></i></div>' +
+      '<div><div class="method-title">Barcode Lookup</div><div class="method-sub">Photo the barcode or type it in</div></div>' +
+    '</div>' +
+    '<div style="display:flex;gap:8px;margin-bottom:10px;">' +
+      '<label style="flex:1;padding:12px;background:#D1FAE5;color:#059669;border-radius:12px;text-align:center;font-weight:700;font-size:14px;cursor:pointer;">' +
+        '<i class="ti ti-camera" style="font-size:16px;vertical-align:-2px;margin-right:4px;"></i>Take photo' +
+        '<input type="file" id="meal-barcode-photo-input" accept="image/*" capture="environment" style="display:none;" onchange="scanBarcodePhoto(this)">' +
+      '</label>' +
+      '<label style="flex:1;padding:12px;background:#ECFDF5;color:#059669;border-radius:12px;text-align:center;font-weight:700;font-size:14px;cursor:pointer;border:2px solid #D1FAE5;">' +
+        '<i class="ti ti-photo" style="font-size:16px;vertical-align:-2px;margin-right:4px;"></i>Choose photo' +
+        '<input type="file" id="meal-barcode-gallery-input" accept="image/*" style="display:none;" onchange="scanBarcodePhoto(this)">' +
+      '</label>' +
+    '</div>' +
+    '<div id="meal-bc-preview-wrap" style="display:none;margin-bottom:10px;border-radius:12px;overflow:hidden;"><img id="meal-bc-preview" style="width:100%;max-height:160px;object-fit:cover;display:block;"></div>' +
+    '<div id="meal-bc-status" style="display:none;font-size:13px;font-weight:600;color:var(--green);text-align:center;padding:8px;background:var(--green-light);border-radius:10px;margin-bottom:8px;"></div>' +
+    '<div style="display:flex;gap:8px;">' +
+      '<input class="inp" id="meal-barcode-manual-input" placeholder="e.g. 012345678901" style="flex:1;margin-bottom:0;" type="number">' +
+      '<button onclick="lookupBarcode(document.getElementById(\'meal-barcode-manual-input\').value)" style="padding:12px 16px;background:var(--green);color:#fff;border:none;border-radius:var(--radius-sm);font-weight:700;cursor:pointer;white-space:nowrap;">Look up</button>' +
+    '</div>' +
+    '<div id="meal-bc-result" class="result-box result-box-green" style="margin-top:10px;"></div>' +
+    '<div id="meal-bc-add-btns" style="display:none;margin-top:10px;">' +
+      '<button class="btn-main" onclick="addBarcodeFood()">Add to my log \u2713</button>' +
+      '<button class="btn-outline" onclick="resetBarcodeScanner()">Scan another</button>' +
+    '</div>' +
+  '</div>';
+}
+
+function buildSearchPanelHtml() {
+  return '<div class="log-method" style="margin-bottom:10px;">' +
+    '<div class="method-header">' +
+      '<div class="method-icon" style="background:#FEF3C7;color:#D97706"><i class="ti ti-building-store"></i></div>' +
+      '<div><div class="method-title">Restaurant &amp; Food Search</div><div class="method-sub">Search millions of foods &amp; restaurant items</div></div>' +
+    '</div>' +
+    '<div style="display:flex;gap:8px;">' +
+      '<input class="inp" id="food-search-input" placeholder="e.g. McDonald&#39;s Big Mac..." style="flex:1;margin-bottom:0;" onkeydown="if(event.key===\'Enter\')searchFood()">' +
+      '<button onclick="searchFood()" style="padding:12px 16px;background:#D97706;color:#fff;border:none;border-radius:var(--radius-sm);font-weight:700;cursor:pointer;white-space:nowrap;"><i class="ti ti-search"></i></button>' +
+    '</div>' +
+    '<div id="food-search-status" style="display:none;font-size:13px;color:var(--muted);text-align:center;padding:8px;margin-top:8px;"></div>' +
+    '<div id="food-search-results" style="display:none;max-height:280px;overflow-y:auto;margin-top:10px;border:1px solid #E5E7EB;border-radius:12px;"></div>' +
+  '</div>';
+}
+
+function buildHistoryPanelHtml() {
+  return '<div class="log-method" style="margin-bottom:10px;">' +
+    '<div class="method-header">' +
+      '<div class="method-icon" style="background:#F0FDF4;color:#16A34A;"><i class="ti ti-history"></i></div>' +
+      '<div><div class="method-title">My Food History</div><div class="method-sub">Search foods you have logged before</div></div>' +
+    '</div>' +
+    '<div style="display:flex;gap:8px;margin-bottom:8px;">' +
+      '<input class="inp" id="history-search-input" placeholder="Search your past foods..." style="flex:1;margin-bottom:0;" oninput="searchFoodHistory()">' +
+      '<button onclick="searchFoodHistory()" style="padding:12px 16px;background:#16A34A;color:#fff;border:none;border-radius:var(--radius-sm);font-weight:700;cursor:pointer;">Search</button>' +
+    '</div>' +
+    '<div id="history-results" style="max-height:280px;overflow-y:auto;"></div>' +
+  '</div>';
+}
+
+function buildManualPanelHtml() {
+  return '<div class="log-method" style="margin-bottom:10px;">' +
+    '<div class="method-header">' +
+      '<div class="method-icon" style="background:var(--orange-light);color:var(--orange)"><i class="ti ti-pencil"></i></div>' +
+      '<div><div class="method-title">Manual Entry</div><div class="method-sub">Type it in yourself</div></div>' +
+    '</div>' +
+    '<div class="field-wrap" style="margin-top:10px;"><input class="inp" id="meal-manual-food" placeholder="Food name (e.g. Chicken breast)"></div>' +
+    '<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:10px;">' +
+      '<div><div style="font-size:11px;color:var(--muted);font-weight:600;margin-bottom:4px;">PROTEIN (g)</div><input class="inp" id="meal-manual-protein" type="number" placeholder="0" style="margin-bottom:0;"></div>' +
+      '<div><div style="font-size:11px;color:var(--muted);font-weight:600;margin-bottom:4px;">FAT (g)</div><input class="inp" id="meal-manual-fat" type="number" placeholder="0" style="margin-bottom:0;"></div>' +
+      '<div><div style="font-size:11px;color:var(--muted);font-weight:600;margin-bottom:4px;">CARBS (g)</div><input class="inp" id="meal-manual-carbs" type="number" placeholder="0" style="margin-bottom:0;"></div>' +
+    '</div>' +
+    '<button class="btn-main" onclick="addManualFood()">Add to log</button>' +
+  '</div>';
+}
+
+function toggleMealTool(tool) {
+  const panel = document.getElementById('meal-chat-extra-panel');
+  if (panel.dataset.tool === tool) { panel.innerHTML = ''; panel.dataset.tool = ''; return; }
+  panel.dataset.tool = tool;
+  if (tool === 'search') panel.innerHTML = buildSearchPanelHtml();
+  else if (tool === 'history') panel.innerHTML = buildHistoryPanelHtml();
+  else if (tool === 'manual') panel.innerHTML = buildManualPanelHtml();
+}
+
+// ─── MEAL CHAT: VOICE INPUT ─────────────────────────────────────────────────
+function toggleMealMic() {
+  const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const btn = document.getElementById('meal-mic-btn');
+  if (!SpeechRec) { alert('Voice input is not supported on this browser.'); return; }
+  if (recognitionInstance) {
+    recognitionInstance.stop();
+    recognitionInstance = null;
+    if (btn) btn.style.background = '#F0FDF4';
+    return;
+  }
+  recognitionInstance = new SpeechRec();
+  recognitionInstance.lang = 'en-US';
+  recognitionInstance.interimResults = false;
+  recognitionInstance.onresult = (e) => {
+    const text = e.results[0][0].transcript;
+    document.getElementById('meal-chat-input').value = text;
+  };
+  recognitionInstance.onend = () => { recognitionInstance = null; if (btn) btn.style.background = '#F0FDF4'; };
+  if (btn) btn.style.background = '#DCFCE7';
+  recognitionInstance.start();
 }
 
 function toBase64(file) { return new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result.split(',')[1]); r.onerror = () => rej(new Error('Read failed')); r.readAsDataURL(file); }); }
@@ -2513,6 +2388,50 @@ function toBase64(file) { return new Promise((res, rej) => { const r = new FileR
       <div style="padding:12px 16px;border-top:1px solid #F3F4F6;display:flex;gap:8px;flex-shrink:0;padding-bottom:max(12px,env(safe-area-inset-bottom));">
         <input type="text" id="coach-input" placeholder="Ask your AI coach anything..." style="flex:1;padding:10px 14px;border:1.5px solid #E5E7EB;border-radius:20px;font-size:14px;outline:none;" onkeydown="if(event.key==='Enter')sendCoachMessage()">
         <button onclick="sendCoachMessage()" style="background:linear-gradient(135deg,#7C3AED,#2563EB);border:none;border-radius:50%;width:40px;height:40px;color:#fff;font-size:18px;cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center;">➤</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MEAL LOGGING CHAT SCREEN -->
+  <div id="screen-meal-chat" style="display:none;position:fixed;inset:0;z-index:180;background:#F0FDF4;flex-direction:column;height:100vh;overflow:hidden;">
+    <div style="background:linear-gradient(135deg,#16A34A,#EA580C);padding:max(env(safe-area-inset-top),44px) 16px 16px;display:flex;align-items:center;gap:10px;color:#fff;flex-shrink:0;">
+      <button onclick="closeMealChat()" style="background:rgba(255,255,255,0.2);border:none;color:#fff;width:36px;height:36px;border-radius:50%;font-size:20px;cursor:pointer;flex-shrink:0;">‹</button>
+      <div style="flex:1;">
+        <div id="meal-chat-title" style="font-size:19px;font-weight:800;">Breakfast</div>
+        <div id="meal-chat-date" style="font-size:12px;opacity:0.85;">Today</div>
+      </div>
+      <span id="meal-chat-icon" style="font-size:26px;"></span>
+    </div>
+    <div id="meal-chat-scroll" style="flex:1;overflow-y:auto;padding:14px 16px 10px;">
+      <div id="meal-chat-logged"></div>
+      <div id="meal-chat-chips" style="margin:0 0 10px;"></div>
+      <div style="display:flex;gap:8px;margin-bottom:10px;">
+        <button onclick="toggleMealTool('search')" style="flex:1;padding:9px;border-radius:12px;background:#fff;border:1px solid #E5E7EB;font-size:12px;font-weight:700;color:#D97706;cursor:pointer;"><i class="ti ti-building-store" style="vertical-align:-2px;margin-right:4px;"></i>Search</button>
+        <button onclick="toggleMealTool('history')" style="flex:1;padding:9px;border-radius:12px;background:#fff;border:1px solid #E5E7EB;font-size:12px;font-weight:700;color:#16A34A;cursor:pointer;"><i class="ti ti-history" style="vertical-align:-2px;margin-right:4px;"></i>History</button>
+        <button onclick="toggleMealTool('manual')" style="flex:1;padding:9px;border-radius:12px;background:#fff;border:1px solid #E5E7EB;font-size:12px;font-weight:700;color:#EA580C;cursor:pointer;"><i class="ti ti-pencil" style="vertical-align:-2px;margin-right:4px;"></i>Manual</button>
+      </div>
+      <div id="meal-chat-extra-panel" data-tool=""></div>
+      <div id="meal-photo-preview-wrap" style="display:none;margin-bottom:10px;border-radius:12px;overflow:hidden;"><img id="meal-photo-preview" style="width:100%;max-height:180px;object-fit:cover;display:block;"></div>
+      <div class="chat-wrap open" id="meal-chat-wrap" style="max-height:none;"></div>
+      <div id="meal-chat-breakdown" style="display:none;margin-top:6px;"></div>
+    </div>
+    <div style="padding:10px 16px max(env(safe-area-inset-bottom),14px);border-top:1px solid #F3F4F6;background:#fff;flex-shrink:0;">
+      <div id="meal-camera-menu" style="display:none;gap:8px;margin-bottom:8px;">
+        <label style="flex:1;padding:10px;background:#DCFCE7;color:#16A34A;border-radius:10px;text-align:center;font-weight:700;font-size:13px;cursor:pointer;">
+          <i class="ti ti-camera" style="font-size:15px;vertical-align:-2px;margin-right:4px;"></i>Take photo
+          <input type="file" id="meal-photo-input" accept="image/*" capture="environment" style="display:none;" onchange="handleMealPhoto(this)">
+        </label>
+        <label style="flex:1;padding:10px;background:#DBEAFE;color:#2563EB;border-radius:10px;text-align:center;font-weight:700;font-size:13px;cursor:pointer;">
+          <i class="ti ti-photo" style="font-size:15px;vertical-align:-2px;margin-right:4px;"></i>Choose photo
+          <input type="file" id="meal-photo-gallery" accept="image/*" style="display:none;" onchange="handleMealPhoto(this)">
+        </label>
+        <button onclick="startMealBarcodeMode()" style="flex:1;padding:10px;background:#D1FAE5;color:#059669;border:none;border-radius:10px;font-weight:700;font-size:13px;cursor:pointer;"><i class="ti ti-barcode" style="font-size:15px;vertical-align:-2px;margin-right:4px;"></i>Barcode</button>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <button onclick="toggleMealCameraMenu()" style="width:40px;height:40px;border-radius:50%;background:#F0FDF4;border:none;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;"><i class="ti ti-camera" style="font-size:19px;color:#16A34A;"></i></button>
+        <input type="text" id="meal-chat-input" placeholder="What do you want to track?" style="flex:1;padding:12px 14px;border-radius:24px;border:2px solid #EDE9FE;font-size:15px;outline:none;" onkeydown="if(event.key==='Enter')sendMealChatText()">
+        <button id="meal-mic-btn" onclick="toggleMealMic()" style="width:40px;height:40px;border-radius:50%;background:#F0FDF4;border:none;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;"><i class="ti ti-microphone" style="font-size:18px;color:#16A34A;"></i></button>
+        <button onclick="sendMealChatText()" class="chat-send-btn" style="width:40px;height:40px;flex-shrink:0;"><i class="ti ti-send" style="font-size:17px;"></i></button>
       </div>
     </div>
   </div>
