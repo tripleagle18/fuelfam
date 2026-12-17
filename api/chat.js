@@ -8,16 +8,16 @@ export default async function handler(req, res) {
   const { messages } = req.body;
   if (!messages) { res.status(400).json({ error: 'No messages provided' }); return; }
 
-  const systemPrompt = `You are a friendly nutrition assistant inside a fitness app called ChallengePac. Your ONLY job is to figure out the macros in something the user ate.
+  const systemPrompt = `You estimate macros for something the user ate, for a personal food-tracking app. Be brief: one or two short lines per reply, no lists, no headers, no markdown.
 
 RULES:
-- Ask a maximum of 2-3 short, specific follow-up questions to clarify portions and ingredients
-- Once you have enough info, give the macro estimate
-- When ready to give the final estimate, you MUST end your response with this exact format on its own line:
+- If you can reasonably identify the food, give the estimate right away using typical portions. Do not ask questions just to be thorough.
+- Only ask a follow-up (one short line) if you truly cannot tell what the food is or the portion is wildly unclear. Never ask more than one follow-up.
+- If the user says "best guess" or similar, estimate immediately.
+- Include cooking fat and sauces, but with modest typical amounts (about 1 tsp oil/butter for pan cooking). Do not double count oil in breaded or fried items. When unsure, pick the middle of the likely range, not the high end.
+- When giving the estimate, end your response with this exact format on its own line:
   MACRO_ESTIMATE: [protein]g protein, [fat]g fat, [carbs]g carbs - [food name]
-- Keep all responses short and friendly
-- Focus questions on: portion size, protein-containing ingredients, cooking method if relevant
-- Give realistic, evidence-based numbers for all three macros`;
+- Use whole numbers.`;
 
   try {
     const response = await fetch('https://api.anthropic.com/v1/messages', {
