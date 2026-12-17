@@ -2116,7 +2116,9 @@ async function sendMealChatText() {
     const resp = await fetch(endpoint, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ messages: currentMealChat.history })
+      body: JSON.stringify(currentMealChat.mode === 'photo'
+        ? { imageData: currentMealChat.imageData, mediaType: currentMealChat.mediaType, messages: currentMealChat.history }
+        : { messages: currentMealChat.history })
     });
     const data = await resp.json();
     typing.remove();
@@ -2152,6 +2154,15 @@ function handleMealChatResponse(text) {
     return;
   }
   addMealChatBubble(text, 'ai');
+  if (currentMealChat.mode === 'photo') {
+    const wrap = document.getElementById('meal-chat-wrap');
+    const b = document.createElement('button');
+    b.textContent = 'Just give your best guess';
+    b.style.cssText = 'margin:6px 0 0 0;padding:8px 14px;border-radius:18px;border:1.5px solid var(--green,#16a34a);background:#fff;color:var(--green,#16a34a);font-weight:700;font-size:13px;cursor:pointer;';
+    b.onclick = () => { b.remove(); document.getElementById('meal-chat-input').value = 'Just give your best guess.'; sendMealChatText(); };
+    wrap.appendChild(b);
+    const sc = document.getElementById('meal-chat-scroll'); if (sc) sc.scrollTop = sc.scrollHeight;
+  }
 }
 
 function showMealChatBreakdown(foods) {
@@ -2217,6 +2228,8 @@ async function handleMealPhoto(input) {
   document.getElementById('meal-chat-wrap').innerHTML = '';
   const imageData = await toBase64(file);
   const mediaType = file.type || 'image/jpeg';
+  currentMealChat.imageData = imageData;
+  currentMealChat.mediaType = mediaType;
   const typing = addMealChatBubble('Analyzing your photo...', 'typing');
   try {
     const resp = await fetch('/api/photo-chat', {
